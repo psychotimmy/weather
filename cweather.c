@@ -23,7 +23,7 @@
 
 /* Global static variables that can be reset on the command line */
 
-float altAboveSeaLevel = 117.0;     // -a <value>
+float altAboveSeaLevel = 77.0;      // -a <value>
 char *filename = "readings.txt";    // -f <value>
 int   delayTime = 60000;            // -d <value> - debugging use only!
 
