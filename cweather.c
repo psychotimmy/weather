@@ -457,7 +457,7 @@ int main(int argc, char *argv[]) {
       printToLCD(lcdfd,0,0,str); 	// print local time
       sprintf(str,"Temp %.1fC",t);      // print temperature
       printToLCD(lcdfd,0,1,str); 
-      (h<100)?sprintf(str,"RH  %.1f",h):sprintf(str,"RH  %.1f",h);
+      (h<99.95)?sprintf(str,"RH  %.1f",h):sprintf(str,"RH  %.1f",h);
       strcat(str,"%%");                 // prinbt relative humidity
       printToLCD(lcdfd,11,0,str);
       sprintf(str,"Dew %.1fC",d);       // print dew point
