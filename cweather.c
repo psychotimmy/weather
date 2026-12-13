@@ -308,14 +308,14 @@ void usage() {
 /*                                                    */
 /* Usage hints for command line arguments.            */
 /*                                                    */
-/* TJH 06-08-2018                                     */
+/* TJH 06-08-2018 updated 13-12-2026                  */
 /*                                                    */
 /******************************************************/
    fprintf(stderr, "\n" \
       "Usage: weather [option] ...\n" \
       "   -d value, delay between readings in milliseconds (debugging only - 100 to 60000 is valid range)   default 60000 (1 minute) \n" \
       "   -f value, filename for 15 minute readings to be stored                                            default readings.txt \n" \
-      "   -a value, altitude above sea level in metres                                                      default 117.0 \n\n");
+      "   -a value, altitude above sea level in metres                                                      default 77.0 \n\n");
 }
 
 int getNum(char *str, int *err) {
@@ -384,7 +384,7 @@ int main(int argc, char *argv[]) {
 /* Store 3 hours of pressure data and make forecast,  */
 /* Write to LCD and repeat every minute.              */
 /*                                                    */
-/* TJH 06-08-2018                                     */
+/* TJH 06-08-2018 updated 13-12-2026                  */
 /*                                                    */
 /******************************************************/
    int i,j,ptrNow,ptrThen,lcdfd,bme280fd;
@@ -456,9 +456,9 @@ int main(int argc, char *argv[]) {
       str=getLocalTime("LCD");	  	// get the local time for the LCD
       printToLCD(lcdfd,0,0,str); 	// print local time
       sprintf(str,"Temp %.1fC",t);      // print temperature
-      printToLCD(lcdfd,0,1,str);            
-      sprintf(str,"RH  %.1f",h);        // print relative humidity
-      strcat(str,"%%");
+      printToLCD(lcdfd,0,1,str); 
+      (h<100)?sprintf(str,"RH  %.1f",h):sprintf(str,"RH  %.1f",h);
+      strcat(str,"%%");                 // prinbt relative humidity
       printToLCD(lcdfd,11,0,str);
       sprintf(str,"Dew %.1fC",d);       // print dew point
       printToLCD(lcdfd,11,1,str);
